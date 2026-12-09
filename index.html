@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anwita Kamath</title>
+<meta name="claude:search" content="A personal homepage for a computer science student, written in the first person: a short introduction with a portrait, selected work, a dated list of internships and research, projects, skills and education, plus a page-by-page reader for a co-authored research paper on GPU sharing. Plain single-column layout with underlined links, like an academic or personal developer homepage or an online CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a student's own homepage — plain, first person, specific.
+   IDEA: a personal CV page you'd find at cs.washington.edu/~someone, kept tidy.
+   PICTURE: her own portrait, small and square, beside her name.
+   COLOUR and TYPE: white and blazer-navy ink, one blue for links; Atkinson Hyperlegible only.
+   LAYOUT: one 700px column, dates in a narrow left column, no cards, no pills. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16181d);--ink:light-dark(#1b2233,#e7e9ee);--soft:light-dark(#5c6374,#a0a6b4);--link:light-dark(#1f47b8,#8eb0ff);--rule:light-dark(#e3e5ea,#2b2f38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+main{max-width:700px;margin:0 auto;padding:clamp(40px,8vw,88px) 20px 64px}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:2px}
+h2{font-size:15px;font-weight:700;color:var(--soft);margin:56px 0 18px;padding-top:14px;border-top:1px solid var(--rule)}
+h3{font-size:17px;margin:0}
+p{margin:0 0 14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;gap:22px;align-items:center;margin-bottom:28px}
+.top img{width:104px;height:104px;border-radius:10px;object-fit:cover;flex:none}
+.top h1{font-size:clamp(32px,6vw,42px);line-height:1.05;margin:0 0 6px;letter-spacing:-.01em}
+.top .sub{color:var(--soft);margin:0}
+.links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:18px}
+@media(max-width:480px){.top{flex-direction:column;align-items:flex-start}.top img{width:88px;height:88px}}
+</style>
+<header id="top">
+  <div class="top">
+    <img src="headshot.jpg" alt="Anwita Kamath" width="640" height="640">
+    <div>
+      <h1>Anwita Kamath</h1>
+      <p class="sub">CS student at the University of Washington, Seattle</p>
+    </div>
+  </div>
+  <p>Hi! I'm Anwita. I grew up in Washington and now study computer science at UW, with minors in applied math and data science. I graduate in December 2027.</p>
+  <p>Lately I've been building things where data meets real people: a trending search feature that's live on Costco.com, a synthetic data platform at GoDaddy, and a research project on how AI apps can share one consumer GPU without slowing each other down.</p>
+  <p>Away from a keyboard I'm usually hiking, traveling or dancing. I'm looking for software engineering and ML systems roles, so feel free to reach out.</p>
+  <div class="links">
+    <a href="mailto:akamath1@cs.washington.edu">akamath1@cs.washington.edu</a>
+    <a href="https://www.linkedin.com/in/anwita-kamath-innovator/">LinkedIn</a>
+    <a href="https://github.com/anwitakamath1">GitHub</a>
+  </div>
+</header>
+
+<style>
+.sel{display:grid;gap:44px}
+.sel p{margin:10px 0 0}
+.sel .meta{color:var(--soft);font-size:15px;margin-top:2px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:14px 20px;margin:16px 0 4px;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.nums b{display:block;font-size:23px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nums span{display:block;font-size:14px;line-height:1.35;color:var(--soft);margin-top:4px}
+.nums .note{grid-column:1/-1;font-size:13px;margin:0}
+</style>
+<section>
+  <h2>Selected work</h2>
+  <div class="sel">
+
+    <div>
+      <h3>Trending search on Costco.com</h3>
+      <div class="meta">Software engineering intern, Digital Analytics and SEO, summer 2026</div>
+      <p>The goal was simple to say: the moment a member taps the search bar, before they type a single letter, show them 10 searches that are trending right now. Costco didn't have a trending metric yet, so I designed one.</p>
+      <p>My first version compared yesterday's search volume with the week before. It was mostly water, paper towels and raw product IDs. Adding threshold gating (a minimum traffic floor plus a cap on outlier spikes) dropped about a quarter of the terms and left the ones that were actually moving. During a summer heat wave in the Northeast, the list turned into portable air conditioners, ice makers and fans, which is exactly what people there were looking for.</p>
+      <p>Behind it, a CronJob on GKE pulls and cleans search data from Adobe Analytics and streams the top terms through Pub/Sub to the Search API, deployed from GitHub CI/CD and Terraform with retries and failover. It's now in production, and the next phase brings the same signal to trending-product carousels with Adobe Target.</p>
+      <div class="nums">
+        <div><b>460M+</b><span>search visits it serves</span></div>
+        <div><b>2%</b><span>lift in revenue per search in a live A/B test</span></div>
+        <div><b>25%</b><span>of ranked terms filtered out as noise</span></div>
+        <div><b>+$367M</b><span>projected FY27 search revenue</span></div>
+        <div><b>138M</b><span>projected extra searches</span></div>
+        <div><b>5.8M</b><span>projected new orders at launch</span></div>
+      </div>
+    </div>
+
+    <div>
+      <h3>SLO-aware GPU sharing</h3>
+      <div class="meta">ML capstone (CSE 481M) with Prof. Pang Wei Koh, spring 2026. With Rohith Leeladharan and Samarjit Kaushik.</div>
+      <p>Run a chatbot and a deep-research agent on the same consumer GPU and the chatbot starts missing its latency targets. Existing sharing tools fix that by freezing the background job until the chatbot is done. We extended Transparent GPU Sharing (TGS) so each container throttles its own kernel launches toward a per-token latency target, so both apps keep moving and neither app's code has to change.</p>
+      <p>My part was the SLO-aware extension of TGS: trace-level SLO configuration, the metrics path between containers, and analyzing how co-located workloads actually share the GPU.</p>
+      <div class="nums">
+        <div><b>100%</b><span>of chatbot SLOs met while the agent kept running</span></div>
+        <div><b>60+ pts</b><span>better SLO attainment than standard time slicing</span></div>
+        <div><b>0</b><span>lines of app code changed</span></div>
+      </div>
+      <p><a href="#paper">Read the paper: Dynamic, SLO-Aware Resource Management for Heterogeneous AI Workloads on Consumer GPUs</a></p>
+    </div>
+
+    <div>
+      <h3>GoDaddy's synthetic data generator</h3>
+      <div class="meta">AI engineering intern, summer 2025</div>
+      <p>Teams at GoDaddy needed realistic test data without copying production data into test environments. The trick was to use an LLM once per schema to write a data-generation template, then let Spark on EMR Serverless churn out millions of rows from it, instead of asking the LLM for every row. My piece was the PySpark and dbldatagen pipeline that mirrors production data patterns, plus the AWS infrastructure (EMR, Lambda, S3, CDK) and CI/CD around it.</p>
+      <div class="nums">
+        <div><b>3 days → 4 hrs</b><span>data preparation with my pipeline</span></div>
+        <div><b>70%</b><span>less manual data creation</span></div>
+        <div><b>3</b><span>internal teams using it</span></div>
+        <div><b>90%</b><span>less time spent creating test data</span></div>
+        <div><b>5×</b><span>faster pipeline development</span></div>
+        <div><b>99.9%</b><span>cheaper than generating every row with an LLM</span></div>
+        <p class="note">The last three numbers are for the whole project, as reported by GoDaddy.</p>
+      </div>
+      <p><a href="https://www.godaddy.com/resources/news/building-a-synthetic-data-generator">Read GoDaddy's write-up: Building a Synthetic Data Generator</a></p>
+    </div>
+
+    <div>
+      <h3>Possible biases in the Grammy Awards</h3>
+      <div class="meta">Research paper, CSE 163 (Intermediate Data Programming)</div>
+      <p>Do race, gender, region and popularity line up with who wins music's biggest award? I built a dataset from Kaggle, web scraping and APIs, trained models to predict outcomes, and charted the trends with Seaborn.</p>
+      <div class="nums">
+        <div><b>500+</b><span>winners analyzed</span></div>
+        <div><b>60+</b><span>years of awards</span></div>
+        <div><b>4</b><span>factors tested</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.cv{list-style:none;margin:0;padding:0;display:grid;gap:26px}
+.cv li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 20px}
+.cv .d{color:var(--soft);font-size:15px;padding-top:2px}
+.cv .r{color:var(--soft)}
+.cv ul{margin:8px 0 0;padding-left:18px}
+.cv ul li{display:list-item;margin:4px 0}
+@media(max-width:560px){.cv li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section>
+  <h2>Experience</h2>
+  <ol class="cv" id="cv"></ol>
+</section>
+
+<section>
+  <h2>Other projects</h2>
+  <ol class="cv">
+    <li><span class="d">2025 – 2026</span><div><h3>HuskyTrack</h3><div class="r">React, AWS Bedrock, Lambda, SQS, DynamoDB</div><p style="margin-top:6px">A course-recommendation chatbot for UW students. I scraped the CS catalog across 15+ specializations and 1,500+ Rate My Professor ratings, and built a serverless pipeline that suggests courses from 350+ options.</p></div></li>
+    <li><span class="d">2023 – 2024</span><div><h3>Document retrieval</h3><div class="r">Python, NumPy</div><p style="margin-top:6px">A small search engine using TF-IDF ranking, which hit 85% retrieval accuracy.</p></div></li>
+    <li><span class="d">2020 – 2024</span><div><h3>StempowerMe</h3><div class="r">Founder</div><p style="margin-top:6px">A STEM-awareness platform I started in high school to help close the gender gap in tech, with content, workshops and webinars for students.</p></div></li>
+  </ol>
+</section>
+
+<style>
+.dl{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px 20px;margin:0}
+.dl dt{color:var(--soft);font-size:15px;padding-top:2px}
+.dl dd{margin:0}
+@media(max-width:560px){.dl{grid-template-columns:minmax(0,1fr);gap:2px}.dl dd{margin-bottom:12px}}
+</style>
+<section>
+  <h2>Education</h2>
+  <dl class="dl">
+    <dt>Class of Dec 2027</dt>
+    <dd><strong>University of Washington</strong><br>B.S. Computer Science, minors in Applied Mathematics and Data Science. GPA 3.65.<br><span style="color:var(--soft)">Coursework includes machine learning, AI, algorithms, distributed systems, networks, databases, computer security, data visualization and scientific computing. Tech Chair for Kinspire UW.</span></dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <dl class="dl">
+    <dt>Languages</dt><dd>Python, Java, JavaScript, TypeScript, SQL, C, C++, HTML/CSS, shell</dd>
+    <dt>Frameworks</dt><dd>React, Node.js, Flutter, SwiftUI, NumPy, PySpark, vLLM</dd>
+    <dt>Infrastructure</dt><dd>AWS (EMR, Lambda, S3, CDK, IAM, SQS, Bedrock, DynamoDB), GCP (Pub/Sub, GKE), Terraform, Docker, CUDA, MongoDB, Firebase, Git, Linux</dd>
+  </dl>
+</section>
+
+<style>
+footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--rule);color:var(--soft);font-size:15px}
+</style>
+<footer>
+  <p>The best way to reach me is email: <a href="mailto:akamath1@cs.washington.edu">akamath1@cs.washington.edu</a>.</p>
+</footer>
+
+</main>
+
+<style>
+#paper-view{max-width:860px;margin:0 auto;padding:clamp(32px,6vw,64px) 20px 64px}
+#paper-view h1{font-size:clamp(26px,4.5vw,36px);line-height:1.1;margin:18px 0 8px;text-wrap:balance}
+#paper-view .meta{color:var(--soft);margin:0 0 20px}
+#paper-view .pages{display:grid;gap:18px;margin-top:28px}
+#paper-view .pages img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#fff}
+</style>
+<section id="paper-view" hidden>
+  <a href="#top">Back to Anwita's homepage</a>
+  <h1>Dynamic, SLO-Aware Resource Management for Heterogeneous AI Workloads on Consumer GPUs</h1>
+  <p class="meta">Rohith Leeladharan, Samarjit Kaushik and Anwita Kamath. CSE 481M final report, University of Washington, spring 2026.</p>
+  <div class="pages" id="pages"></div>
+  <p style="margin-top:24px"><a href="#top">Back to Anwita's homepage</a></p>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const jobs=[
+ {d:'Jun – Sep 2026',org:'Costco',role:'Software Engineering Intern, Digital Analytics and SEO, Issaquah',pts:[
+  'Designed the trending metric and built the production pipeline for zero-character trending search on Costco.com (see Selected work above).']},
+ {d:'Jun – Sep 2025',org:'GoDaddy',role:'AI Engineering Intern, Kirkland',pts:[
+  'Built the PySpark and AWS pieces of GoDaddy’s synthetic data generator (see Selected work above).']},
+ {d:'May 2025 – now',org:'InterACTLab, UW',role:'Research Assistant and Developer',pts:[
+  'Working on Social Media Test Drive, a Node.js and MongoDB web app that tracks 500+ user interactions across 8 behavioral metrics.',
+  'Leading its Spanish localization: 2,000+ lines over 100+ commits.']},
+ {d:'Apr – Dec 2025',org:'Kerala Association of Washington',role:'Technical Intern',pts:[
+  'Built the website and a REST API event-scheduling system with membership checks, used by 1,000+ attendees at an 8-hour event. It cut admin work roughly in half.']},
+ {d:'Apr – Nov 2025',org:'Coding Mind',role:'Coding Instructor, remote',pts:[
+  'Taught Python, Java and AI through project-based courses to 15+ students (4.8/5 rating).']}
+];
+const pv=document.getElementById('paper-view'),mn=document.querySelector('main'),pg=document.getElementById('pages');
+pg.innerHTML=Array.from({length:11},(_,i)=>{const n=String(i+1).padStart(2,'0');return `<img src="paper/p-${n}.jpg" alt="Page ${i+1} of the paper" width="1105" height="1430" loading="lazy">`}).join('');
+const route=()=>{const on=location.hash==='#paper';pv.hidden=!on;mn.hidden=on;if(on||location.hash==='#top')window.scrollTo(0,0)};
+window.addEventListener('hashchange',route);route();
+document.getElementById('cv').innerHTML=jobs.map(j=>`<li><span class="d">${esc(j.d)}</span><div><h3>${esc(j.org)}</h3><div class="r">${esc(j.role)}</div><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div></li>`).join('');
+}
+</script>
+</body>
+</html>
